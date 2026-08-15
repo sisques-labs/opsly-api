@@ -1,5 +1,6 @@
 import { appConfig } from './config/app.config';
 import { validateEnv } from './config/env.validation';
+import { jwtConfig } from './config/jwt.config';
 import { kafkaConfig } from './config/kafka.config';
 import { otelConfig } from './config/otel.config';
 import { postgresConfig } from './config/postgres.config';
@@ -29,7 +30,7 @@ const CORE_MODULES = [
   ConfigModule.forRoot({
     isGlobal: true,
     validate: validateEnv,
-    load: [postgresConfig, appConfig, otelConfig, kafkaConfig],
+    load: [postgresConfig, appConfig, otelConfig, kafkaConfig, jwtConfig],
     cache: true,
   }),
   TypeOrmModule.forRootAsync({

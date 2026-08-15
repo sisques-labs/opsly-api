@@ -28,3 +28,6 @@ process.env.DATABASE_DATABASE =
   process.env.DATABASE_DATABASE ?? 'nestjs_template_test';
 process.env.FRONTEND_URL = process.env.FRONTEND_URL ?? 'http://localhost:3001';
 process.env.NODE_ENV = 'test';
+process.env.JWT_SECRET =
+  process.env.JWT_SECRET ?? 'test-jwt-secret-at-least-32-characters-long';
+process.env.JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN ?? '1h';
