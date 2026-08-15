@@ -40,6 +40,11 @@ const baseEnvSchema = z
       .optional(),
     KAFKA_SASL_USERNAME: z.string().optional(),
     KAFKA_SASL_PASSWORD: z.string().optional(),
+    JWT_SECRET: z
+      .string()
+      .trim()
+      .min(32, 'JWT_SECRET must be at least 32 characters long'),
+    JWT_EXPIRES_IN: z.string().optional(),
   })
   .superRefine((env, ctx) => {
     if (env.KAFKA_ENABLED === 'true' && !env.KAFKA_BROKERS?.trim()) {
